@@ -109,6 +109,8 @@ td:last-child{text-align:right;color:#F4F3EF}
 
   // One entry per tile. step = value holds until the next change (counts, balances); line = measured points.
   var METRICS = [
+    {key: 'runway_months', label: 'Runway', wide: true, step: true,
+     fmt: function (v) { return v == null ? '–' : v.toFixed(1) + (v === 1 ? ' month' : ' months'); }},
     {key: 'personal_banking', label: 'Personal banking', fmt: money, step: true},
     {key: 'business_banking', label: 'Business banking', fmt: money, step: true},
     {key: 'income_month', label: function (row) { return 'Income in ' + monShort.format(utc(row.date)); }, fmt: money, step: true},
@@ -167,6 +169,7 @@ td:last-child{text-align:right;color:#F4F3EF}
   function axisFmt(m, v) {
     if (m.fmt === money) return Math.abs(v) >= 1000 ? '$' + (v / 1000).toLocaleString('en-US', {maximumFractionDigits: 1}) + 'k' : '$' + v;
     if (m.key === 'body_fat_pct') return v + '%';
+    if (m.key === 'runway_months') return v + ' mo';
     return String(v);
   }
 
