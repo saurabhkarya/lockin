@@ -8,68 +8,71 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Arya · Lock In">
 <meta property="og:description" content="Money, body and people, day by day.">
-<meta name="theme-color" content="#121316">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C8361C'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512' role='img' aria-label='Arya Wells'%3E%3Crect width='512' height='512' rx='92' fill='%23FFE94A'/%3E%3Cpath transform='translate(94.84 419.84) scale(0.47013)' d='M5.00 0.00L290.20 -697.00L396.20 -697.00L680.59 0.00L524.59 0.00L343.80 -484.59L161.20 0.00ZM201.00 -127.20L245.59 -255.00L440.80 -255.00L487.41 -127.20Z' fill='%23101322'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+/* Shared brand, dark version. Values from ~/Arya/04_Business_Projects/SAKA Studio/Branding/tokens/saka.css */
 *{box-sizing:border-box}
-html,body{margin:0;background:#121316;color:#F4F3EF}
-body{font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0E1020;color:#F2F0E9}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 main{width:100%;max-width:520px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 16px 150px}
-.top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
-h1{margin:0;font-weight:800;font-size:32px;letter-spacing:-.03em}
-.mono{font-family:'IBM Plex Mono',monospace}
-.tag{font-size:13px;color:#9A9CA3;display:flex;align-items:center;gap:8px}
-.dot{width:9px;height:9px;border-radius:50%;background:#C8361C}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin-bottom:24px}
+h1{margin:0;line-height:0}
+.logo{display:block;height:38px;width:auto}
+.mono{font-family:'JetBrains Mono',monospace}
+.tag{font-size:13px;color:#9A9DB2;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#6C82FF}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;background:#1E2025;border-radius:16px;padding:16px 16px 18px;min-width:0;display:block}
-.tile:focus-visible{outline:2px solid #F2603C;outline-offset:2px}
-.tile:active{background:#262930}
-.tile.hi{grid-column:1/-1;background:#C8361C;cursor:default}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:#171A2E;border-radius:6px;padding:16px 16px 18px;min-width:0;display:block}
+.tile:focus-visible{outline:2px solid #6C82FF;outline-offset:2px}
+.tile:active{background:#1F2340}
+.tile.hi{grid-column:1/-1;background:#1F3FE0;cursor:default}
 .tile.wide{grid-column:1/-1}
-.label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:#B9BBC1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile.hi .label{color:#FFE3DC}
-.num{margin-top:6px;font-weight:800;font-size:clamp(26px,8.4vw,36px);line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tile.hi .num{font-size:clamp(52px,16vw,76px);line-height:1}
+.label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:#C6C7D3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.hi .label{color:#FFFFFF}
+.num{margin-top:6px;font-weight:700;font-size:clamp(25px,7.8vw,33px);line-height:1.15;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile.hi .num{font-size:clamp(50px,15vw,70px);line-height:1.1}
 .tile.wide .num{font-size:clamp(34px,11vw,48px)}
-footer{margin-top:22px;font-size:12px;color:#7D8088;display:flex;justify-content:space-between;gap:12px}
-footer a{color:#B9BBC1;text-decoration:none}
+footer{margin-top:22px;font-size:12px;color:#9A9DB2;display:flex;justify-content:space-between;gap:12px}
+footer a{color:#C6C7D3;text-decoration:none}
 /* day slider, pinned to the bottom */
-.slide{position:fixed;left:0;right:0;bottom:0;background:rgba(18,19,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #26282E;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+.slide{position:fixed;left:0;right:0;bottom:0;background:rgba(14,16,32,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #2B2F4A;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
 .slide-in{max-width:520px;margin:0 auto}
-.slide-row{display:flex;justify-content:space-between;font-size:13px;color:#B9BBC1;margin-bottom:6px}
-.slide-row b{color:#F4F3EF;font-weight:500}
+.slide-row{display:flex;justify-content:space-between;font-size:13px;color:#C6C7D3;margin-bottom:6px}
+.slide-row b{color:#F2F0E9;font-weight:500}
 input[type=range]{width:100%;margin:0;height:32px;background:transparent;-webkit-appearance:none;appearance:none}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#2C2F36}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2C2F36}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#F4F3EF;border:4px solid #C8361C;margin-top:-10px}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#F4F3EF;border:4px solid #C8361C}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#2B2F4A}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2B2F4A}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#F2F0E9;border:4px solid #6C82FF;margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#F2F0E9;border:4px solid #6C82FF}
 /* graph sheet */
 .sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);z-index:5}
 .sheet.open{display:flex}
-.panel{width:100%;max-width:560px;background:#1E2025;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
+.panel{width:100%;max-width:560px;background:#171A2E;border-radius:8px 8px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
 .panel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.close{all:unset;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#B9BBC1;padding:6px 10px;border-radius:999px;background:#2C2F36}
-.close:focus-visible{outline:2px solid #F2603C}
+.close{all:unset;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:13px;color:#C6C7D3;padding:6px 10px;border-radius:999px;background:#2B2F4A}
+.close:focus-visible{outline:2px solid #6C82FF}
 .chart{position:relative;margin-top:14px;touch-action:none}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
-.tip{position:absolute;top:0;pointer-events:none;background:#121316;border:1px solid #33363D;border-radius:10px;padding:6px 10px;font-size:12px;white-space:nowrap;transform:translateX(-50%);display:none}
-.tip strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800}
-.tip span{color:#9A9CA3}
-details{margin-top:14px;font-size:13px;color:#B9BBC1}
-summary{cursor:pointer;font-family:'IBM Plex Mono',monospace}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:12px}
-td{padding:5px 0;border-bottom:1px solid #2C2F36}
-td:last-child{text-align:right;color:#F4F3EF}
+.tip{position:absolute;top:0;pointer-events:none;background:#0E1020;border:1px solid #2B2F4A;border-radius:10px;padding:6px 10px;font-size:12px;white-space:nowrap;transform:translateX(-50%);display:none}
+.tip strong{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:16px;font-weight:700}
+.tip span{color:#9A9DB2}
+details{margin-top:14px;font-size:13px;color:#C6C7D3}
+summary{cursor:pointer;font-family:'JetBrains Mono',monospace}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12px}
+td{padding:5px 0;border-bottom:1px solid #2B2F4A}
+td:last-child{text-align:right;color:#F2F0E9}
 @media (min-width:700px){main{padding-top:56px}}
 </style>
 </head>
 <body>
 <main>
   <div class="top">
-    <h1>Arya</h1>
+    <h1><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="-192.0 -897.0 5352.4 1235.6" role="img" aria-label="Arya Wells"><path d="M-165.8 -804.3C592.9 -866.1 1639.5 -804.3 2398.2 -897.0L2424.4 245.9C1639.5 338.6 592.9 245.9 -192.0 338.6Z" fill="#FFE94A"/><path d="M8.00 0.00L288.41 -697.00L385.41 -697.00L665.20 0.00L524.20 0.00L337.59 -506.20L149.41 0.00ZM192.00 -136.41L232.20 -252.00L441.59 -252.00L483.80 -136.41ZM769.80 0.00L769.80 -493.00L895.00 -493.00L895.00 -359.20L875.40 -357.20Q878.80 -400.00 901.70 -432.80Q924.60 -465.59 958.30 -484.20Q992.00 -502.80 1026.60 -502.80Q1051.40 -502.80 1073.90 -496.30Q1096.40 -489.80 1120.80 -474.80L1060.80 -362.80Q1050.00 -369.41 1032.60 -374.30Q1015.19 -379.20 998.40 -379.20Q978.60 -379.20 959.90 -372.00Q941.19 -364.80 926.69 -349.70Q912.19 -334.59 904.00 -310.41Q899.40 -296.41 896.90 -274.50Q894.40 -252.59 894.40 -211.80L894.40 0.00ZM1271.00 203.59L1371.00 -37.80L1185.00 -493.00L1321.20 -493.00L1437.00 -161.80L1555.00 -493.00L1689.00 -493.00L1405.59 203.59ZM2110.39 0.00L2100.80 -74.41L2100.80 -311.41Q2100.80 -355.20 2073.20 -376.60Q2045.60 -398.00 1998.60 -398.00Q1959.19 -398.00 1918.79 -382.70Q1878.39 -367.41 1847.19 -339.20L1784.39 -423.59Q1836.19 -466.20 1890.69 -484.50Q1945.19 -502.80 2008.80 -502.80Q2110.60 -502.80 2167.50 -451.90Q2224.39 -401.00 2224.39 -311.41L2224.39 0.00ZM1961.80 9.80Q1907.60 9.80 1864.89 -10.30Q1822.19 -30.41 1797.89 -67.20Q1773.60 -104.00 1773.60 -152.41Q1773.60 -194.59 1791.30 -225.20Q1809.00 -255.80 1838.00 -272.41Q1862.19 -287.00 1893.00 -293.20Q1923.80 -299.41 1958.39 -299.41L2111.19 -299.41L2111.19 -207.20L1976.39 -207.20Q1960.39 -207.20 1945.10 -204.40Q1929.80 -201.59 1918.39 -193.41Q1909.00 -186.41 1903.60 -175.91Q1898.19 -165.41 1898.19 -152.00Q1898.19 -123.80 1920.29 -107.10Q1942.39 -90.41 1979.39 -90.41Q2012.60 -90.41 2040.10 -104.91Q2067.60 -119.41 2084.20 -144.80Q2100.80 -170.20 2100.80 -202.59L2134.00 -137.20Q2120.19 -85.41 2093.89 -52.80Q2067.60 -20.20 2033.70 -5.20Q1999.80 9.80 1961.80 9.80Z" fill="#101322"/><path transform="translate(2701.4 0)" d="M227.00 0.00L23.00 -697.00L115.00 -697.00L276.00 -133.00L435.00 -659.00L523.00 -659.00L682.00 -133.00L842.00 -697.00L934.00 -697.00L730.00 0.00L643.00 0.00L472.00 -554.00L486.00 -554.00L315.00 0.00ZM1202.00 8.00Q1144.00 8.00 1100.50 -11.50Q1057.00 -31.00 1028.50 -66.00Q1000.00 -101.00 985.50 -146.50Q971.00 -192.00 971.00 -243.00Q971.00 -294.00 985.00 -340.50Q999.00 -387.00 1026.50 -423.00Q1054.00 -459.00 1096.00 -480.00Q1138.00 -501.00 1194.00 -501.00Q1251.00 -501.00 1292.50 -481.50Q1334.00 -462.00 1360.50 -428.00Q1387.00 -394.00 1400.00 -352.00Q1413.00 -310.00 1413.00 -265.00Q1413.00 -261.00 1412.50 -246.50Q1412.00 -232.00 1410.00 -221.00L1055.00 -221.00Q1058.00 -149.00 1097.00 -109.00Q1136.00 -69.00 1203.00 -69.00Q1246.00 -69.00 1278.00 -83.00Q1310.00 -97.00 1338.00 -128.00L1397.00 -76.00Q1370.00 -47.00 1340.00 -28.50Q1310.00 -10.00 1276.50 -1.00Q1243.00 8.00 1202.00 8.00ZM1329.00 -264.00Q1331.00 -272.00 1331.50 -280.00Q1332.00 -288.00 1332.00 -296.00Q1332.00 -320.00 1323.50 -344.00Q1315.00 -368.00 1298.50 -387.50Q1282.00 -407.00 1256.50 -418.50Q1231.00 -430.00 1196.00 -430.00Q1153.00 -430.00 1122.00 -410.00Q1091.00 -390.00 1074.00 -357.00Q1057.00 -324.00 1054.00 -284.00L1357.00 -284.00ZM1648.00 8.00Q1603.00 8.00 1575.00 -20.00Q1547.00 -48.00 1547.00 -109.00L1547.00 -697.00L1631.00 -697.00L1631.00 -125.00Q1631.00 -96.00 1643.00 -83.00Q1655.00 -70.00 1675.00 -70.00Q1684.00 -70.00 1695.00 -72.00Q1706.00 -74.00 1718.00 -78.00L1718.00 -6.00Q1701.00 1.00 1682.00 4.50Q1663.00 8.00 1648.00 8.00ZM1928.00 8.00Q1883.00 8.00 1855.00 -20.00Q1827.00 -48.00 1827.00 -109.00L1827.00 -697.00L1911.00 -697.00L1911.00 -125.00Q1911.00 -96.00 1923.00 -83.00Q1935.00 -70.00 1955.00 -70.00Q1964.00 -70.00 1975.00 -72.00Q1986.00 -74.00 1998.00 -78.00L1998.00 -6.00Q1981.00 1.00 1962.00 4.50Q1943.00 8.00 1928.00 8.00ZM2272.00 8.00Q2222.00 8.00 2182.00 -7.00Q2142.00 -22.00 2113.50 -47.00Q2085.00 -72.00 2068.00 -100.00L2127.00 -150.00Q2146.00 -112.00 2183.50 -87.50Q2221.00 -63.00 2273.00 -63.00Q2320.00 -63.00 2348.00 -83.00Q2376.00 -103.00 2376.00 -137.00Q2376.00 -165.00 2359.00 -181.00Q2342.00 -197.00 2314.00 -207.00Q2286.00 -217.00 2253.00 -225.00Q2225.00 -232.00 2196.50 -242.00Q2168.00 -252.00 2145.00 -267.00Q2122.00 -282.00 2108.00 -306.00Q2094.00 -330.00 2094.00 -365.00Q2094.00 -426.00 2141.50 -463.50Q2189.00 -501.00 2266.00 -501.00Q2322.00 -501.00 2368.50 -477.50Q2415.00 -454.00 2441.00 -407.00L2387.00 -367.00Q2367.00 -402.00 2334.50 -417.50Q2302.00 -433.00 2263.00 -433.00Q2224.00 -433.00 2198.00 -417.00Q2172.00 -401.00 2172.00 -373.00Q2172.00 -352.00 2184.00 -339.00Q2196.00 -326.00 2219.50 -317.00Q2243.00 -308.00 2277.00 -300.00Q2308.00 -293.00 2340.00 -283.00Q2372.00 -273.00 2399.00 -257.00Q2426.00 -241.00 2442.50 -214.50Q2459.00 -188.00 2459.00 -146.00Q2459.00 -100.00 2436.00 -65.00Q2413.00 -30.00 2371.00 -11.00Q2329.00 8.00 2272.00 8.00Z" fill="#F6F4EE"/></svg></h1>
     <span class="tag mono"><span class="dot"></span>Lock In · New York</span>
   </div>
   <section class="grid" id="tiles" aria-live="polite">
@@ -98,7 +101,7 @@ td:last-child{text-align:right;color:#F4F3EF}
 
 <script>
 (function () {
-  var LINE = '#F2603C', GRID = '#2C2F36', AXIS = '#7D8088';
+  var LINE = '#6C82FF', GRID = '#2B2F4A', AXIS = '#9A9DB2';
   var usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0});
   var monShort = new Intl.DateTimeFormat('en-US', {month: 'short', timeZone: 'UTC'});
   var short = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
@@ -190,10 +193,10 @@ td:last-child{text-align:right;color:#F4F3EF}
     function y(v) { return T + (H - T - B) * (1 - (v - sc.lo) / (sc.hi - sc.lo)); }
     sc.ticks.forEach(function (t) {
       svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + GRID + '" stroke-width="1"/>';
-      svg += '<text x="' + (L - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="' + AXIS + '" font-size="10" font-family="IBM Plex Mono, monospace">' + axisFmt(m, t) + '</text>';
+      svg += '<text x="' + (L - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="' + AXIS + '" font-size="10" font-family="JetBrains Mono, monospace">' + axisFmt(m, t) + '</text>';
     });
     [0, Math.floor((n - 1) / 2), n - 1].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (i) {
-      svg += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="' + AXIS + '" font-size="10" font-family="IBM Plex Mono, monospace">' + short.format(utc(days[i].date)) + '</text>';
+      svg += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="' + AXIS + '" font-size="10" font-family="JetBrains Mono, monospace">' + short.format(utc(days[i].date)) + '</text>';
     });
     var path = '', pen = false;
     vals.forEach(function (v, i) {
@@ -203,8 +206,8 @@ td:last-child{text-align:right;color:#F4F3EF}
     });
     svg += '<path d="' + path + '" fill="none" stroke="' + LINE + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
     var cv = vals[idx];
-    svg += '<line id="xh" x1="' + x(idx) + '" x2="' + x(idx) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#9A9CA3" stroke-width="1" stroke-dasharray="2 3"/>';
-    if (cv != null) svg += '<circle id="pt" cx="' + x(idx) + '" cy="' + y(cv) + '" r="5" fill="' + LINE + '" stroke="#1E2025" stroke-width="2"/>';
+    svg += '<line id="xh" x1="' + x(idx) + '" x2="' + x(idx) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#9A9DB2" stroke-width="1" stroke-dasharray="2 3"/>';
+    if (cv != null) svg += '<circle id="pt" cx="' + x(idx) + '" cy="' + y(cv) + '" r="5" fill="' + LINE + '" stroke="#171A2E" stroke-width="2"/>';
     svg += '<rect id="hit" x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent"/>';
     svg += '</svg>';
     var old = chart.querySelector('svg'); if (old) old.remove();
