@@ -77,7 +77,7 @@ td:last-child{text-align:right;color:#F2F0E9}
     <svg class="lock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Lock In" fill="none" stroke="#F2F0E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.75" r="1.25" fill="#F2F0E9" stroke="none"/></svg>
   </div>
   <section class="grid" id="tiles" aria-live="polite">
-    <div class="tile hi"><div class="label">Day</div><div class="num" id="v-day">–</div></div>
+    <div class="tile hi"><div class="label" id="l-day">Day</div><div class="num" id="v-day">–</div></div>
   </section>
   <footer class="mono"><span id="asof"></span><a href="https://www.tiktok.com/@aryainnyc">@aryainnyc</a></footer>
 </main>
@@ -138,13 +138,17 @@ td:last-child{text-align:right;color:#F2F0E9}
   var data = null, idx = 0, open = null;
   var range = document.getElementById('range');
   function labelOf(m, row) { return typeof m.label === 'function' ? m.label(row) : m.label; }
+  function dayOf(d) { return Math.round((utc(d) - utc(data.day_one)) / 864e5) + 1; }
+  function dayLabel(d) { var n = dayOf(d); return n >= 1 ? 'Day ' + n : 'Before day 1'; }
 
   function render() {
     var row = data.days[idx];
-    var dayNo = Math.round((utc(row.date) - utc(data.day_one)) / 864e5) + 1;
-    document.getElementById('v-day').textContent = dayNo >= 1 ? dayNo : 'Jan 1';
+    var dayNo = dayOf(row.date);
+    // days before day 1 show their date, not a day number
+    document.getElementById('l-day').textContent = dayNo >= 1 ? 'Day' : 'Before day 1 · ' + short.format(utc(data.day_one));
+    document.getElementById('v-day').textContent = dayNo >= 1 ? dayNo : short.format(utc(row.date));
     document.getElementById('s-date').textContent = full.format(utc(row.date));
-    document.getElementById('s-day').textContent = 'Day ' + dayNo;
+    document.getElementById('s-day').textContent = dayLabel(row.date);
     METRICS.forEach(function (m) {
       m.el.querySelector('.label').textContent = labelOf(m, row);
       m.el.querySelector('.num').textContent = m.fmt(row[m.key]);
@@ -200,6 +204,13 @@ td:last-child{text-align:right;color:#F2F0E9}
     [0, Math.floor((n - 1) / 2), n - 1].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (i) {
       svg += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" fill="' + AXIS + '" font-size="10" font-family="JetBrains Mono, monospace">' + short.format(utc(days[i].date)) + '</text>';
     });
+    // a marker where day 1 starts, when earlier days are on the graph (running counts restart there)
+    var d1 = -1;
+    days.forEach(function (d, i) { if (d1 < 0 && dayOf(d.date) >= 1) d1 = i; });
+    if (d1 > 0) {
+      svg += '<line x1="' + x(d1) + '" x2="' + x(d1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#C6C7D3" stroke-width="1"/>';
+      svg += '<text x="' + (x(d1) - 4) + '" y="' + (T - 4) + '" text-anchor="end" fill="#C6C7D3" font-size="10" font-family="JetBrains Mono, monospace">Day 1</text>';
+    }
     var path = '', pen = false;
     vals.forEach(function (v, i) {
       if (v == null) { pen = false; return; }
@@ -222,7 +233,7 @@ td:last-child{text-align:right;color:#F2F0E9}
       tip.style.display = 'block';
       tip.style.left = Math.max(60, Math.min(r.width - 60, x(i) * r.width / W)) + 'px';
       tip.querySelector('strong').textContent = m.fmt(v);
-      tip.querySelector('span').textContent = short.format(utc(days[i].date)) + ' · Day ' + (i + 1 + Math.round((utc(days[0].date) - utc(data.day_one)) / 864e5));
+      tip.querySelector('span').textContent = short.format(utc(days[i].date)) + ' · ' + dayLabel(days[i].date);
       var xh = s.querySelector('#xh'); xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i));
       var pt = s.querySelector('#pt');
       if (pt && v != null) { pt.setAttribute('cx', x(i)); pt.setAttribute('cy', y(v)); }
