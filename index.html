@@ -114,7 +114,11 @@ td:last-child{text-align:right;color:#F2F0E9}
   // One entry per tile. step = value holds until the next change (counts, balances); line = measured points.
   var METRICS = [
     {key: 'runway_months', label: 'Runway', wide: true, step: true,
-     fmt: function (v) { return v == null ? '–' : v.toFixed(1) + (v === 1 ? ' month' : ' months'); }},
+     fmt: function (v) {   // months and days; a month is 30.44 days
+       if (v == null) return '–';
+       var n = Math.round(v * 30.4375), m = Math.floor(n / 30.4375), d = Math.round(n - m * 30.4375);
+       var days = d + (d === 1 ? ' day' : ' days');
+       return m ? m + (m === 1 ? ' month ' : ' months ') + days : days; }},
     {key: 'personal_banking', label: 'Personal banking', fmt: money, step: true},
     {key: 'business_banking', label: 'Business banking', fmt: money, step: true},
     {key: 'income_month', label: function (row) { return 'Income in ' + monShort.format(utc(row.date)); }, fmt: money, step: true},
